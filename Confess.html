@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confession Notebook</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', cursive;
+    /* Sunset background */
+    background: 
+      linear-gradient(rgba(255,140,0,0.3), rgba(255,69,0,0.3)), 
+      url('https://images.unsplash.com/photo-1501973801540-537f08ccae7e?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating red hearts */
+  .heart {
+    position: absolute;
+    width: 50px;     
+    height: 50px;    
+    background: #cc0000; 
+    transform: rotate(45deg);
+    animation: float 8s infinite ease-in;
+    border-radius: 3px;
+    z-index: 10;
+  }
+  .heart:before, .heart:after {
+    content: "";
+    position: absolute;
+    width: 50px;     
+    height: 50px;    
+    border-radius: 50%;
+    background: #cc0000;
+  }
+  .heart:before { top: -25px; left: 0; }
+  .heart:after { left: -25px; top: 0; }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0.8) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.3) rotate(45deg); opacity: 0; }
+  }
+
+  /* Notebook wrapper */
+  .notebook {
+    width: 90%;
+    max-width: 500px;
+    background: #fdf6e3;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    border-left: 12px solid #555;
+    z-index: 20;
+  }
+
+  /* Cover */
+  .cover {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #6a1b1b, #9c2f2f);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 5;
+    transition: transform 1s ease-in-out;
+    padding: 20px;
+    text-align: center;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+  }
+  .cover h1 {
+    margin-bottom: 50px;
+    font-size: 48px;
+    font-family: 'Brush Script MT', cursive;
+    text-shadow: 2px 2px 4px #000;
+  }
+
+  .notebook.open .cover {
+    transform: translateX(-100%);
+  }
+
+  /* Inner page */
+  .page {
+    position: relative;
+    padding: 30px;
+    background: repeating-linear-gradient(
+      to bottom,
+      #fff,
+      #fff 28px,
+      #f0f0f0 30px
+    );
+    font-size: 20px;
+    line-height: 1.8;
+    color: #111;
+    white-space: pre-line;
+    overflow-y: auto;
+    z-index: 1;
+  }
+
+  /* Click hint */
+  .click-hint {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    z-index: 6;
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+  // Floating hearts
+  for(let i=0; i<15; i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (5 + Math.random()*5) + "s";
+    heart.style.opacity = 0.7 + Math.random()*0.3;
+    document.body.appendChild(heart);
+  }
+</script>
+
+<div class="notebook" id="notebook">
+  <!-- Cover -->
+  <div class="cover">
+    <h1>Confession</h1>
+    <div class="click-hint">Click to Open</div>
+  </div>
+
+  <!-- Note page -->
+  <div class="page">
+Hello Payal, ❤️
+
+Pehle to, thank you mere sath ab tk rehne ke liye aur mera itna khyal rakhne ke liye.  
+Aur sorry 😔 jo maine tujhe hurt kiya, uske liye.
+
+Ek baat batau jo bhi moments apan ne saath bitaye, wo sab mujhe hamesha yaad aate hai aur miss karta hu.  
+Mujhe pata hai ki tu mujhpe utna trust nahi kar pati, aur isme teri koi galti nahi hai.  
+
+Lekin as a friend, main kabhi bhi tere saath kuch galat nahi kar sakta.  
+Mai puri koshish kar raha hoon ki ek accha partner banu, jaise tu deserve karti hai, bas thodi der lagegi.  
+
+Tu meri life mein hamesha special rhi hai, aur aage bhi rahegi. ❤️  
+Aur me hamesha tere sath rhunga har situation me tuze support krunga Promise🥺
+  </div>
+</div>
+
+<script>
+  const nb = document.getElementById('notebook');
+
+  // Auto-open if URL has ?open=true
+  const urlParams = new URLSearchParams(window.location.search);
+  if(urlParams.get('open') === 'true'){
+      nb.classList.add('open');
+  }
+
+  // Allow click toggle
+  nb.addEventListener('click', () => nb.classList.toggle('open'));
+</script>
+</body>
+</html>
